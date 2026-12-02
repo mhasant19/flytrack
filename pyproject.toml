@@ -1,0 +1,22 @@
+[project]
+name = "flytrack"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "numpy>=2.5.5",
+    "opencv-python>=5.1.0.95",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+    "ultralytics>=8.4.224",
+]
+
+# This machine has no NVIDIA GPU: take PyTorch (pulled in by ultralytics) from the CPU-only
+# index, which avoids ~3 GB of unusable CUDA libraries.
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
